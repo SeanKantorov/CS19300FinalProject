@@ -12,6 +12,7 @@ public class Struct {
     public float reps;
     public float weight;
 
+    // if this is for a rest class then all the float values should be set to 0;
     public Struct(String name, float sets, float reps, float weight) {
         this.name = name;
         this.sets = sets;
