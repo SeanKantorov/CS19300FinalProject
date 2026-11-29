@@ -9,10 +9,10 @@ import java.util.ArrayList;
  */
 
 public class RestEntry extends entry {
-    private String note; //rest, sick, or to lazy?
+    private String note; //explains the name, why was I sick, why was I lazy etc etc
 
-    public RestEntry(String name, String date, ArrayList<Struct> activities, String note) {
-        super(name, date, activities);
+    public RestEntry(String name, String date, String note) {
+        super(name, date);
         this.note = note;
     }
 

@@ -9,8 +9,8 @@ import java.util.ArrayList;
  */
 
 public class WorkoutEntry extends entry {
-    public WorkoutEntry(String name, String date, ArrayList<Struct> activities) {
-        super(name, date, activities);
+    public WorkoutEntry(String name, String date) {
+        super(name, date);
     }
 
     public void printActivities() {

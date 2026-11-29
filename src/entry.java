@@ -11,18 +11,25 @@ import java.util.ArrayList;
  */
 
 public abstract class entry {
-    protected String name;
+    protected String name; //name of the entry, examples: push day, pull day, leg day, chest day, rest, sick, lazy, etc etc.
     protected String date;
     protected ArrayList<Struct> activities; //format of the list is subject so change per subclass
 
-    public entry(String name, String date, ArrayList<Struct> activities) {
+    public entry(String name, String date) {
         this.name = name;
         this.date = date;
-        this.activities = activities;
-        
+        this.activities = new ArrayList<Struct>();
+    }
+    // get the string of the struct at the index
+    public String getStructString(int index) {
+        return activities.get(index).toString();
     }
 
-    public void addEntry(Struct struct, int index) {
+    public void addStruct(Struct struct) {
+        activities.add(struct);
+    }
+
+    public void addStruct(Struct struct, int index) {
         if (index < 0) {
             activities.add(struct);
             return;
@@ -30,15 +37,15 @@ public abstract class entry {
         activities.add(index, struct);
     }
 
-    public void deleteEntry(int index) {
-        if (index < 0) {
-            activities.remove(activities.size() - 1);
-            return;
-        }
+    public void deleteStruct(int index) {
         activities.remove(index);
     }
 
-    public void editEntry(Struct struct, int index) {
+    public void deleteStruct() {
+        activities.remove(activities.size() - 1);
+    }
+
+    public void editStruct(Struct struct, int index) {
         activities.add(index, struct);
         activities.remove(index + 1);
     }
@@ -53,8 +60,10 @@ public abstract class entry {
 
     // subclasses should print it better considering turning this into a struct
     public void printActivities() {
+        int index = 0;
         for (Struct s : activities) {
-            System.out.println(s.name + "Sets: " + s.sets + s.reps + "Weight" + s.weight);
+            System.out.println("Index " + (index) + ": " + s.name + " Sets: " + s.sets + " Reps: " + s.reps + " Weight: " + s.weight);
+            index++;
         }
     }
 

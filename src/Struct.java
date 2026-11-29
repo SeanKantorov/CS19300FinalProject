@@ -7,7 +7,7 @@
  * @version Nov 26, 2026
  */
 public class Struct {
-    public String name;
+    public String name; //name of the activity, examples: bench press, incline bench press, pushups, pullups, squats, etc etc.
     public float sets;
     public float reps;
     public float weight;
@@ -18,5 +18,9 @@ public class Struct {
         this.sets = sets;
         this.reps = reps;
         this.weight = weight;
+    }
+
+    public String toString() {
+        return "name: " + name + ", sets: " + sets + ", reps: " + reps + ", weight: " + weight;
     }
 }
