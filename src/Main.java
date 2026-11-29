@@ -1,7 +1,14 @@
 import java.io.BufferedReader;
 import java.io.InputStreamReader;
+import java.io.ObjectOutputStream;
+import java.io.ObjectInputStream;
+import java.io.FileOutputStream;
+import java.io.FileInputStream;
 import java.io.IOException;
+import java.io.EOFException;
 import java.time.LocalDate;
+import java.util.ArrayList;
+
 /**
  * Fitness Tracker app
  * 
@@ -15,10 +22,11 @@ public class Main {
         LocalDate today = LocalDate.now();
         String date = today.toString(); //the format of the date is yyyy-mm-dd
         System.out.println("Today is " + date);
-        entry entry;
+        entry cEntry;
         // add multi line comment about how cron job should use this and the user can also access it
         if (args.length > 0 && args[0].equals("input")) {
-            try (BufferedReader inp = new BufferedReader(new InputStreamReader(System.in))) {
+            try (BufferedReader inp = new BufferedReader(new InputStreamReader(System.in));
+                ) {
                 // getting the input to later store in a file for safe keeping
                 System.out.println("enter w for workout, r for rest:");
                 String wr = inp.readLine();
@@ -26,7 +34,7 @@ public class Main {
                 String name = inp.readLine();
                 // input for a workout entry
                 if (wr.equals("w")) {
-                    entry = new WorkoutEntry(name, date);
+                    cEntry = new WorkoutEntry(name, date);
                     while (true) {
                         System.out.println("Enter activity name, sets, reps, weight (or type 'done' to finish): ");
                         String line = inp.readLine();
@@ -43,20 +51,52 @@ public class Main {
                         float reps = Float.parseFloat(parts[2].trim());
                         float weight = Float.parseFloat(parts[3].trim());
                         Struct activity = new Struct(activityName, sets, reps, weight);
-                        entry.addStruct(activity); // add to the end of the list
+                        cEntry.addStruct(activity); // add to the end of the list
                     }
-                    entry.printActivities();
+                    cEntry.printActivities();
                     // here or earlier I would add the ability to edit the entry, but is not necessary in the MVP
                 } else if (wr.equals("r")) {
                     System.out.println("Enter note: ");
                     String note = inp.readLine();
-                    entry = new RestEntry(name, date, note);
+                    cEntry = new RestEntry(name, date, note);
                 } else {
                     System.out.println("Invalid input, enter w for workout, r for rest"); //the check is here because I don't want to check twice
                     return;
                 }
                 // entering the entry into the file here
-            } catch (IOException e) { }   
+                // I add all the old entries to a list, then write them all back to the file then add the new entry as there is no easy way to append using ObjectOutputStream
+                ArrayList<entry> entries = new ArrayList<entry>();
+                ObjectInputStream ois = null;
+                try {
+                    ois = new ObjectInputStream(new FileInputStream("../out/entries.dat"));
+                    while (true) {
+                        try {
+                            entries.add((entry) ois.readObject());
+                        } catch (ClassNotFoundException e) {
+                            e.printStackTrace();
+                            break;
+                        }
+                    }
+                } catch (EOFException e) {
+                    if (ois != null) {
+                       ois.close();
+                    }
+                } catch (IOException e) {
+                    e.printStackTrace();
+                }
+                try (ObjectOutputStream oos = new ObjectOutputStream(new FileOutputStream("../out/entries.dat"))) {
+                    System.out.println("Writing " + entries.size() + " old entries to file");
+                    for (entry en : entries) {
+                        oos.writeObject(en);
+                    }
+                    System.out.println("Writing new entry to file");
+                    oos.writeObject(cEntry); // write the new entry to the file
+                } catch (IOException e) {
+                    e.printStackTrace();
+                }
+            } catch (IOException e) { 
+                e.printStackTrace();
+            }   
         }
     }
 }

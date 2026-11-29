@@ -19,6 +19,10 @@ public class WorkoutEntry extends entry {
     }
 
     public String toString() {
-        return "Workout " + name + " " + date;
+        String returning = "Workout " + name + " " + date;
+        for (Struct activity : activities) {
+            returning += "\n" + activity.toString();
+        }
+        return returning;
     }
 }

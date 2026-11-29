@@ -1,4 +1,5 @@
 import java.util.ArrayList;
+import java.io.Serializable;
 /**
  * Fitness Tracker app
  * 
@@ -10,7 +11,7 @@ import java.util.ArrayList;
  * @version Nov 26, 2026
  */
 
-public abstract class entry {
+public abstract class entry implements Serializable {
     protected String name; //name of the entry, examples: push day, pull day, leg day, chest day, rest, sick, lazy, etc etc.
     protected String date;
     protected ArrayList<Struct> activities; //format of the list is subject so change per subclass
@@ -23,6 +24,10 @@ public abstract class entry {
     // get the string of the struct at the index
     public String getStructString(int index) {
         return activities.get(index).toString();
+    }
+
+    public int size() {
+        return activities.size();
     }
 
     public void addStruct(Struct struct) {
