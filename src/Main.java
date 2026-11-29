@@ -97,6 +97,27 @@ public class Main {
             } catch (IOException e) { 
                 e.printStackTrace();
             }   
+        } else if (args.length > 0 && args[0].equals("output")) {
+            //output the entries from the file
+            ArrayList<entry> entries = new ArrayList<entry>();
+            try (ObjectInputStream ois = new ObjectInputStream(new FileInputStream("../out/entries.dat"))) {
+                while (true) {
+                    try {
+                        entries.add((entry) ois.readObject());
+                    } catch (ClassNotFoundException e) {
+                        e.printStackTrace();
+                        break;
+                    }
+                }
+            } catch (IOException e) {
+                e.printStackTrace();
+            } catch (EOFException e) {}
+            System.out.println("Printing " + entries.size() + " old entries");
+            for (entry en : entries) {
+                en.printActivities();
+            }
+        } else {
+            System.out.println("Invalid input, enter 'input' to input an entry or 'output' to output all entries");
         }
     }
 }
