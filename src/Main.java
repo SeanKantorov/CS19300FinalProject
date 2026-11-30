@@ -15,7 +15,7 @@ import java.util.ArrayList;
  * Main handles the input and output of the program, and is the entry point for the program.
  *
  * @author Sean Kantorov Fall 2026 CS 19300
- * @version Nov 26, 2026
+ * @version Nov 29, 2026
  */
 public class Main {
     public static void main(String[] args) {
@@ -23,7 +23,8 @@ public class Main {
         String date = today.toString(); //the format of the date is yyyy-mm-dd
         System.out.println("Today is " + date);
         entry cEntry;
-        //add multi line comment about how cron job should use this and the user can also access it
+        //the cron job that this is tied to should pass in the argument of input
+        //this handles entering new data into the file
         if (args.length > 0 && args[0].equals("input")) {
             try (BufferedReader inp = new BufferedReader(new InputStreamReader(System.in));
                 ) {
@@ -98,7 +99,8 @@ public class Main {
                 }
             } catch (IOException e) { 
                 e.printStackTrace();
-            }   
+            }
+        //this handles viewing past output
         } else if (args.length > 0 && args[0].equals("output")) {
             //output the entries from the file
             ArrayList<entry> entries = new ArrayList<entry>();

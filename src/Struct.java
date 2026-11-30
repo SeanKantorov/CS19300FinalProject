@@ -2,10 +2,10 @@ import java.io.Serializable;
 /**
  * Fitness Tracker app
  * 
- * A Struct that organizes all data needed
+ * A Struct base class that holds data needed for entry
  *
  * @author Sean Kantorov Fall 2026 CS 19300
- * @version Nov 26, 2026
+ * @version Nov 29, 2026
  */
 public abstract class Struct implements Serializable {
     public String name; //name of the activity, examples: bench press, incline bench press, pushups, pullups, squats, rest day etc etc.

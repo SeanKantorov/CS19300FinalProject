@@ -21,6 +21,6 @@ public class RestEntry extends entry {
     }
 
     public String toString() {
-        return "Rest " + name + " " + date ;
+        return "Rest " + super.name + " " + date ;
     }
 }

@@ -1,3 +1,11 @@
+/**
+ * Fitness Tracker app
+ * 
+ * Inherits from struct and stores all the data associated with WorkoutEntry
+ *
+ * @author Sean Kantorov Fall 2026 CS 19300
+ * @version Nov 29, 2026
+ */
 public class WorkoutStruct extends Struct {
     public String name; //name of the activity, examples: bench press, incline bench press, pushups, pullups, squats, etc etc.
     public float sets;
