@@ -67,7 +67,7 @@ public abstract class entry implements Serializable {
     public void printActivities() {
         int index = 0;
         for (Struct s : activities) {
-            System.out.println("Index " + (index) + ": " + s.name + " Sets: " + s.sets + " Reps: " + s.reps + " Weight: " + s.weight);
+            System.out.println("Index " + (index) + ": " + s.toString());
             index++;
         }
     }

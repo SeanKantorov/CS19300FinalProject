@@ -11,9 +11,8 @@ import java.util.ArrayList;
 public class RestEntry extends entry {
     private String note; //explains the name, why was I sick, why was I lazy etc etc
 
-    public RestEntry(String name, String date, String note) {
+    public RestEntry(String name, String date) {
         super(name, date);
-        this.note = note;
     }
 
     public void printActivities() {

@@ -50,7 +50,7 @@ public class Main {
                         float sets = Float.parseFloat(parts[1].trim());
                         float reps = Float.parseFloat(parts[2].trim());
                         float weight = Float.parseFloat(parts[3].trim());
-                        Struct activity = new Struct(activityName, sets, reps, weight);
+                        WorkoutStruct activity = new WorkoutStruct(activityName, sets, reps, weight);
                         cEntry.addStruct(activity);
                     }
                     cEntry.printActivities();
@@ -58,7 +58,9 @@ public class Main {
                 } else if (wr.equals("r")) {
                     System.out.println("Enter note: ");
                     String note = inp.readLine();
-                    cEntry = new RestEntry(name, date, note);
+                    cEntry = new RestEntry(name, date);
+                    cEntry.addStruct(new RestStruct(name, note));
+                    cEntry.printActivities();
                 } else {
                     System.out.println("Invalid input, enter w for workout, r for rest"); //the check is here because I don't want to check twice
                     return;
