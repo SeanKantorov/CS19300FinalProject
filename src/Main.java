@@ -23,20 +23,20 @@ public class Main {
         String date = today.toString(); //the format of the date is yyyy-mm-dd
         System.out.println("Today is " + date);
         entry cEntry;
-        // add multi line comment about how cron job should use this and the user can also access it
+        //add multi line comment about how cron job should use this and the user can also access it
         if (args.length > 0 && args[0].equals("input")) {
             try (BufferedReader inp = new BufferedReader(new InputStreamReader(System.in));
                 ) {
-                // getting the input to later store in a file for safe keeping
-                System.out.println("enter w for workout, r for rest:");
+                //getting the input to later store in a file for safe keeping
+                System.out.println("Enter w for workout, r for rest:");
                 String wr = inp.readLine();
                 System.out.println("Enter workout name: "); 
                 String name = inp.readLine();
-                // input for a workout entry
+                //input for a workout entry
                 if (wr.equals("w")) {
                     cEntry = new WorkoutEntry(name, date);
                     while (true) {
-                        System.out.println("Enter activity name, sets, reps, weight (or type 'done' to finish): ");
+                        System.out.println("Enter activity name, sets, reps, weight (or type \"done\" to finish): ");
                         String line = inp.readLine();
                         if (line.equals("done")) {
                             break;
@@ -51,10 +51,10 @@ public class Main {
                         float reps = Float.parseFloat(parts[2].trim());
                         float weight = Float.parseFloat(parts[3].trim());
                         Struct activity = new Struct(activityName, sets, reps, weight);
-                        cEntry.addStruct(activity); // add to the end of the list
+                        cEntry.addStruct(activity);
                     }
                     cEntry.printActivities();
-                    // here or earlier I would add the ability to edit the entry, but is not necessary in the MVP
+                    //here or earlier I would add the ability to edit the entry, but is not necessary in the MVP
                 } else if (wr.equals("r")) {
                     System.out.println("Enter note: ");
                     String note = inp.readLine();
@@ -63,8 +63,8 @@ public class Main {
                     System.out.println("Invalid input, enter w for workout, r for rest"); //the check is here because I don't want to check twice
                     return;
                 }
-                // entering the entry into the file here
-                // I add all the old entries to a list, then write them all back to the file then add the new entry as there is no easy way to append using ObjectOutputStream
+                //entering the entry into the file here
+                //I add all the old entries to a list, then write them all back to the file then add the new entry as there is no easy way to append using ObjectOutputStream
                 ArrayList<entry> entries = new ArrayList<entry>();
                 ObjectInputStream ois = null;
                 try {
@@ -111,7 +111,7 @@ public class Main {
                 }
             } catch (IOException e) {
                 e.printStackTrace();
-            } catch (EOFException e) {}
+            }
             System.out.println("Printing " + entries.size() + " old entries");
             for (entry en : entries) {
                 en.printActivities();
