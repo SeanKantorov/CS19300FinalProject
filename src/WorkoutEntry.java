@@ -14,7 +14,7 @@ public class WorkoutEntry extends entry {
     }
 
     public void printActivities() {
-        System.out.println(this.toString());
+        System.out.println("Workout " + name + " " + date);
         super.printActivities();
     }
 
