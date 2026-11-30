@@ -11,3 +11,4 @@ The project should use:
 * python (future plans)
     * matplotlib
 At this point I have implemented the MVP, and file organization
+link to walkthru: https://drive.google.com/drive/folders/1wxasuOAIsO5W-P5nYsUJX2Oc8P0K20qx?usp=drive_link
