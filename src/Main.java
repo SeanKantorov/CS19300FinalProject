@@ -107,6 +107,8 @@ public class Main {
                     } catch (ClassNotFoundException e) {
                         e.printStackTrace();
                         break;
+                    } catch (EOFException e) {
+                        break;
                     }
                 }
             } catch (IOException e) {
