@@ -9,7 +9,7 @@ During high-school I attended a weight lifting class which taught me how to prop
 ## How It Works
 By running `java Main input` The user will be prompted to enter their workout/rest day activities into a single entry. All the activities are stored as subclasses of the Struct class. The respective entry class stores the struct which is then written into a file based off the current year. If the user wishes to view the previously stored data they can run `java Main output` and view the workout data for either a current year, or previously specified year. 
 
-![System diagram](docs/diagram.png)
+![System diagram](docs/systemDiagram.png)
 
 ## Tech Stack
 
