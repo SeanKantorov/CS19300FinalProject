@@ -18,6 +18,28 @@ import java.util.ArrayList;
  * @version Nov 29, 2026
  */
 public class Main {
+    //loops through file, and accumulates the data into an arraylist for processing
+    public static ArrayList<entry> reading(ArrayList<entry> entries, String filePath) { //moved repeated code into this reading function
+        ObjectInputStream ois = null;
+        try {
+            ois = new ObjectInputStream(new FileInputStream(filePath));
+            while (true) {
+                try {
+                    entries.add((entry) ois.readObject());
+                } catch (ClassNotFoundException e) {
+                    e.printStackTrace();
+                    break;
+                }
+            }
+        } catch (EOFException e) {
+            if (ois != null) {
+                try {
+                    ois.close();
+                } catch (IOException en) {}
+            }
+        } catch (IOException en) {}
+        return entries;
+    }
     public static void main(String[] args) {
         LocalDate today = LocalDate.now();
         String date = today.toString(); //the format of the date is yyyy-mm-dd
@@ -70,22 +92,7 @@ public class Main {
                     //entering the entry into the file here
                     //I add all the old entries to a list, then write them all back to the file then add the new entry as there is no easy way to append using ObjectOutputStream
                     ArrayList<entry> entries = new ArrayList<entry>();
-                    ObjectInputStream ois = null;
-                    try {
-                        ois = new ObjectInputStream(new FileInputStream(filePath));
-                        while (true) {
-                            try {
-                                entries.add((entry) ois.readObject());
-                            } catch (ClassNotFoundException e) {
-                                e.printStackTrace();
-                                break;
-                            }
-                        }
-                    } catch (EOFException e) {
-                        if (ois != null) {
-                        ois.close();
-                        }
-                    } catch (IOException e) {}
+                    entries = reading(entries, filePath);
                     try (ObjectOutputStream oos = new ObjectOutputStream(new FileOutputStream(filePath))) {
                         System.out.println("Writing " + entries.size() + " old entries to file");
                         for (entry en : entries) {
@@ -106,20 +113,7 @@ public class Main {
                     filePath = "../out/entries" + year.trim() + ".dat";
                 }
                 ArrayList<entry> entries = new ArrayList<entry>();
-                try (ObjectInputStream ois = new ObjectInputStream(new FileInputStream(filePath))) {
-                    while (true) {
-                        try {
-                            entries.add((entry) ois.readObject());
-                        } catch (ClassNotFoundException e) {
-                            e.printStackTrace();
-                            break;
-                        } catch (EOFException e) {
-                            break;
-                        }
-                    }
-                } catch (IOException e) {
-                    e.printStackTrace();
-                }
+                entries = reading(entries, filePath);
                 System.out.println("Printing " + entries.size() + " old entries");
                 for (entry en : entries) {
                     en.printActivities();
