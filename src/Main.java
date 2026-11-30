@@ -84,9 +84,7 @@ public class Main {
                     if (ois != null) {
                        ois.close();
                     }
-                } catch (IOException e) {
-                    e.printStackTrace();
-                }
+                } catch (IOException e) {}
                 try (ObjectOutputStream oos = new ObjectOutputStream(new FileOutputStream("../out/entries.dat"))) {
                     System.out.println("Writing " + entries.size() + " old entries to file");
                     for (entry en : entries) {
