@@ -30,7 +30,7 @@ public class Main {
                 //getting the input to later store in a file for safe keeping
                 System.out.println("Enter w for workout, r for rest:");
                 String wr = inp.readLine();
-                System.out.println("Enter workout name: "); 
+                System.out.println("Enter name: "); 
                 String name = inp.readLine();
                 //input for a workout entry
                 if (wr.equals("w")) {
