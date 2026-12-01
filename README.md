@@ -9,7 +9,7 @@ During high-school I attended a weight lifting class which taught me how to prop
 ## How It Works
 By running `java Main input` The user will be prompted to enter their workout/rest day activities into a single entry. All the activities are stored as subclasses of the Struct class. The respective entry class stores the struct which is then written into a file based off the current year. If the user wishes to view the previously stored data they can run `java Main output` and view the workout data for either a current year, or previously specified year. 
 
-![System diagram](docs/systemDiagram.png)
+![System diagram](docs/system.png)
 
 ## Tech Stack
 
@@ -30,6 +30,7 @@ git clone https://github.com/SeanKantorov/CS19300FinalProject
 ## Usage
 For the daily reminders the users should make the cronjob as shown below. For `min` enter, 0 - 59, and for `hr`, 0 - 23. From my knowledge this works with only native ubuntu 22 machines, and not wsl or mac.
 ```bash
+#run this command then enter nano
 crontab -e
 #then at the bottom of the file add this line, then exit, save, and enter
 min hr * * * XDG_RUNTIME_DIR=/run/user/$(id -u) notify-send "Workout Tracker" "Enter your workout now!"
