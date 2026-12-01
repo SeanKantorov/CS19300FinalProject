@@ -15,7 +15,9 @@ By running `java Main input` The user will be prompted to enter their workout/re
 
 - **Language:** Java
 - **Libraries:** io, util, time
-- **External tools:** cron
+- **External tools:** cron, notify-send, all data stored as .dat in `out`
+
+quick note: Just after cloning the only file in out is temp.txt, after inputting your first workout it will create the .dat files and you can delete temp
 
 ## Setup
 
@@ -26,6 +28,14 @@ git clone https://github.com/SeanKantorov/CS19300FinalProject
 ```
 
 ## Usage
+For the daily reminders the users should make the cronjob as shown below. For `min` enter, 0 - 59, and for `hr`, 0 - 23. From my knowledge this works with only native ubuntu 22 machines, and not wsl or mac.
+```bash
+crontab -e
+#then at the bottom of the file add this line, then exit, save, and enter
+min hr * * * XDG_RUNTIME_DIR=/run/user/$(id -u) notify-send "Workout Tracker" "Enter your workout now!"
+```
+
+To run the program:
 ```bash
 cd CS19300FinalProject/src
 javac *.java
@@ -69,7 +79,7 @@ Features you haven't built yet but plan to (pull these from your
 "Schedule" quadrant in the Eisenhower Matrix). 
 - [x] MVP (adding input output + file reading + date tracking)
 - [x] Adding file organization system to handle long term storage
-- [ ] Desktop/mobile notifications
+- [x] Desktop/mobile notifications
 - [ ] Visual interface
 - [ ] Calorie Calculator
 - [ ] Data Analysis
